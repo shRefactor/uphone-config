@@ -29,6 +29,9 @@ camunda:
     admin-user:
       id: ${CAMUNDA_ADMIN_ID}
       password: ${CAMUNDA_ADMIN_PASS}
+    authorization:
+      enabled: true
+      enabled-for-custom-code: false
     database:
       schema-update: false
       type: mysql
@@ -36,7 +39,8 @@ camunda:
       enabled: true
     generic-properties:
       properties:
-        historyTimeToLive: P3650D
+        historyTimeToLive: P180D
+        restrict-user-operation-log-to-authenticated-users: false
     history-level: full
 
 # Logging Configuration
